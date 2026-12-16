@@ -51,3 +51,5 @@ La investigación de vulnerabilidades del kernel permitió identificar una vía 
 
 Tras comprobar los privilegios de root, localizamos la flag final y completamos la máquina.
 
+
+![Comprobación de acceso como root](images/09.png)
