@@ -13,7 +13,7 @@
 
 ---
 
-## 📖 Sobre este repositorio
+##  Sobre este repositorio
 
 Colección de máquinas resueltas en Hack The Box como
 parte de mi formación práctica en ciberseguridad ofensiva
@@ -23,7 +23,7 @@ Cada writeup documenta el proceso de enumeración,
 análisis de vulnerabilidades, acceso inicial y escalada
 de privilegios, acompañado de capturas del laboratorio.
 
-## 🖥️ Máquinas resueltas
+## Máquinas resueltas
 
 | Máquina | Sistema | Dificultad | Técnicas principales |
 |---|---|---|---|
@@ -38,7 +38,7 @@ de privilegios, acompañado de capturas del laboratorio.
 | [TwoMillion](./TwoMillion/) | Linux | 🟢 Easy | REST API, Access Control |
 | [Wifinetic](./Wifinetic/) | Linux | 🟢 Easy | OpenWrt, FTP, WPS |
 
-## 🎯 Competencias técnicas
+##  Competencias técnicas
 
 - Enumeración de redes, servicios y aplicaciones web.
 - Identificación y análisis de vulnerabilidades.
@@ -48,7 +48,7 @@ de privilegios, acompañado de capturas del laboratorio.
 - Seguridad de redes inalámbricas.
 - Documentación técnica de laboratorios.
 
-## 🛠️ Herramientas utilizadas
+## Herramientas utilizadas
 
 ![Kali](https://img.shields.io/badge/Kali_Linux-557C94?style=flat-square&logo=kalilinux&logoColor=white)
 ![Nmap](https://img.shields.io/badge/Nmap-222222?style=flat-square)
