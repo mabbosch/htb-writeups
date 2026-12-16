@@ -15,55 +15,73 @@
 
 ## 1. Enumeración
 
-Se realizó un escaneo de puertos y se identificaron los servicios SSH (22) y HTTP (80).
+Se identificaron los servicios SSH y HTTP. El segundo escaneo permitió reconocer OpenSSH y nginx sobre Ubuntu.
 
-![Escaneo de puertos](images/09.png)
+![Escaneo de puertos](images/01.png)
 
-El segundo escaneo identificó OpenSSH y nginx sobre Ubuntu.
-
-![Versiones de servicios](images/12.png)
+![Versiones de servicios](images/02.png)
 
 ## 2. Análisis de la aplicación web
 
-Se añadió el dominio del laboratorio al archivo `/etc/hosts` y se visitó la página principal.
+Se visitó el dominio del laboratorio y se enumeraron directorios y virtual hosts. Se identificó el subdominio de desarrollo y el panel de Joomla.
 
-![Página principal](images/23.png)
+![Página principal](images/03.png)
 
-La enumeración inicial de directorios no proporcionó resultados relevantes.
+![Enumeración de directorios](images/04.png)
 
-![Gobuster](images/15.png)
+![Respuesta 403](images/05.png)
 
-![Respuesta 403](images/18.png)
+![Enumeración de virtual hosts](images/06.png)
 
-La enumeración de virtual hosts permitió identificar el subdominio de desarrollo.
+![Página de desarrollo](images/07.png)
 
-![Enumeración de virtual hosts](images/16.png)
+![Directorios del subdominio](images/08.png)
 
-![Página de desarrollo](images/14.png)
-
-Una nueva enumeración reveló el panel de administración de Joomla.
-
-![Directorios](images/20.png)
-
-![Panel Joomla](images/22.png)
+![Panel de Joomla](images/09.png)
 
 ## 3. Explotación y acceso inicial
 
-Se investigó CVE-2023-23752, una vulnerabilidad de Joomla que permite la exposición de información de configuración sin autenticación. La información obtenida permitió acceder al panel de administración con una cuenta privilegiada. Se modificó una plantilla del CMS en el laboratorio y se obtuvo una sesión con los permisos del servicio web.
+Se investigó la exposición de información de Joomla asociada a CVE-2023-23752. El documento registra el acceso al panel y la obtención de una sesión con permisos del servicio web.
 
-![Sesión inicial](images/13.png)
+![Investigación de la vulnerabilidad](images/10.png)
+
+![Información de configuración](images/11.png)
+
+![Información de usuarios](images/12.png)
+
+![Editor de plantillas](images/13.png)
+
+![Sesión inicial](images/14.png)
 
 ## 4. Acceso como usuario
 
-Se examinó la base de datos MySQL de Joomla y se identificaron hashes bcrypt. Durante la práctica se observaron dificultades con la salida interactiva del cliente MySQL. Finalmente se recuperó la contraseña de Logan mediante John the Ripper y se accedió por SSH.
+Se examinó la base de datos MySQL y se identificaron hashes bcrypt. Se recuperó la contraseña de Logan y se comprobó el acceso mediante SSH.
+
+![Bases de datos](images/15.png)
+
+![Consulta de usuarios](images/16.png)
+
+![Recuperación de contraseña](images/17.png)
+
+![Acceso SSH](images/18.png)
+
+![Evidencia de usuario](images/19.png)
 
 ## 5. Escalada de privilegios
 
-La revisión de permisos sudo reveló que Logan podía ejecutar Apport con privilegios elevados. Se investigó CVE-2023-1326, relacionada con la escalada de privilegios a través de esta herramienta. El documento original registra la obtención de acceso como root.
+La revisión de permisos sudo reveló el acceso privilegiado a Apport. Se investigó CVE-2023-1326 y se documentó la escalada.
+
+![Permisos sudo](images/20.png)
+
+![Apport](images/21.png)
+
+![Informe de Apport](images/22.png)
 
 ## 6. Máquina comprometida
 
-Se completaron las fases de acceso como usuario y escalada a root. Las capturas finales no están disponibles en el DOCX original, por lo que no se incluyen evidencias gráficas de esas dos fases.
+Se obtuvo acceso como root, tal como demuestra la captura final recuperada del PDF.
+
+![Evidencia de root](images/23.png)
 
 ## Referencias
 
